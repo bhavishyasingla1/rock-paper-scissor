@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap');
+
+@theme {
+  --font-sans: 'Outfit', system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    background: #ffffff;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Neon border utility */
+.neon-border {
+  border: 3px solid #111;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 10px rgba(0, 230, 255, 0.35),
+    0 0 25px rgba(0, 230, 255, 0.15),
+    inset 0 0 10px rgba(0, 230, 255, 0.05);
+}
+
+.neon-border-pink {
+  border: 3px solid #111;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 10px rgba(255, 0, 200, 0.35),
+    0 0 25px rgba(255, 0, 200, 0.15),
+    inset 0 0 10px rgba(255, 0, 200, 0.05);
+}
+
+.neon-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 230, 255, 0.4), 0 0 40px rgba(0, 230, 255, 0.15);
+}
+
+.neon-glow-pink {
+  box-shadow: 0 0 15px rgba(255, 0, 200, 0.4), 0 0 40px rgba(255, 0, 200, 0.15);
+}
+
+/* Pulse animation for neon */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(0, 230, 255, 0.3),
+      0 0 20px rgba(0, 230, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 16px rgba(0, 230, 255, 0.5),
+      0 0 40px rgba(0, 230, 255, 0.2);
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2.5s ease-in-out infinite;
+}
+
+::selection {
+  background-color: rgba(0, 230, 255, 0.25);
+}
