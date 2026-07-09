@@ -45,17 +45,7 @@ export default function App() {
   // Sound
   const [soundOn, setSoundOn] = useState(true);
 
-  // Refs
-  const countdownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const resultTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lockedGestureRef = useRef<Gesture | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (countdownTimer.current) clearTimeout(countdownTimer.current);
-      if (resultTimer.current) clearTimeout(resultTimer.current);
-    };
-  }, []);
 
   // Start game
   const handleStart = useCallback(() => {
