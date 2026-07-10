@@ -6,7 +6,4 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/rock-paper-scissor/',
   plugins: [react(), tailwindcss()],
-  build: {
-    outDir: 'docs',
-  },
 })
