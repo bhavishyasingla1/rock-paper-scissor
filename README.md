@@ -1,72 +1,50 @@
-# 🤖 AI Rock Paper Scissors (Gesture-Controlled Game)
+# AI Rock Paper Scissors
 
-Welcome to the **AI Rock Paper Scissors** game! This is an interactive, web-based implementation of the classic Rock-Paper-Scissors game, controlled entirely through hand gestures using your device's webcam. 
+**Play rock paper scissors against the computer using your real hand.** Show your move to the webcam and the game reads it.
 
-Powered by **Google MediaPipe Hand Landmarker**, the app recognizes your hand shapes in real-time to play against an AI opponent. No physical input, controllers, or buttons are needed — just show your hand!
+**[Play it live](https://bhavishyasingla1.github.io/rock-paper-scissor/)** (needs a webcam)
 
----
+![A round in progress: webcam on the left, robot on the right](docs/screenshots/round.jpg)
 
-## ✨ Features
+## Features
 
-- **🎥 Real-Time Webcam Gesture Detection**: High-accuracy hand tracking using machine learning directly in your browser.
-- **🤖 Intelligent AI Opponent**: Play against a computerized opponent with interactive animations and round-by-round states.
-- **🔊 Generative Sound Effects & Text-to-Speech**: Programmatic audio generated using the Web Audio API alongside Speech Synthesis voice acting to announce matches and rounds.
-- **🏆 Achievements System**: Track your progress and unlock badges for special accomplishments (e.g. clean sweeps, draws, playing unique combinations).
-- **🎨 Ultra-Modern UI**: A premium dark-themed glassmorphism interface with neon glow borders, smooth Framer Motion transitions, and fully responsive layouts.
-- **🚀 Continuous Deployment**: Automated build-and-deploy pipeline using GitHub Actions to host the site directly on GitHub Pages.
+- Reads rock, paper and scissors from your webcam in real time
+- Three levels: easy, medium and impossible
+- Best of 3 and best of 5 matches
+- Achievements such as Hat Trick and On Fire
+- Sounds and a voice that calls each round
 
----
+![Start screen](docs/screenshots/start.jpg)
 
-## 🛠️ Tech Stack
+## Run it on your computer
 
-- **Framework**: [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool**: [Vite](https://vite.dev/)
-- **Styles & Animations**: [Tailwind CSS v4](https://tailwindcss.com/) & [Framer Motion](https://www.framer.com/motion/)
-- **Computer Vision Model**: [Google MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)
-- **Audio & Speech**: HTML5 Web Audio API (programmatic synthesis) & `SpeechSynthesisUtterance`
-- **Effects**: [canvas-confetti](https://www.npmjs.com/package/canvas-confetti) for celebratory events
+You need [Node.js](https://nodejs.org/) 20 or newer.
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-Make sure you have [Node.js](https://nodejs.org/) installed (v18+ recommended).
-
-### Installation
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-2. Run the development server locally:
-   ```bash
-   npm run dev
-   ```
-
-3. Open the local address (typically `http://localhost:5173`) in your browser. Grant webcam permissions when prompted, and raise your hand to start playing!
-
-### Building for Production
-
-To build the static assets locally, run:
 ```bash
-npm run build
+git clone https://github.com/bhavishyasingla1/rock-paper-scissor.git
+cd rock-paper-scissor
+npm install
+npm run dev
 ```
-The optimized files will be output to the `dist/` directory.
+
+Open the address shown in the terminal and allow the camera.
+
+## How it works
+
+| File | Job |
+|---|---|
+| `src/lib/handDetection.ts` | Runs MediaPipe Hand Landmarker on the webcam |
+| `src/lib/gestureClassifier.ts` | Turns finger positions into rock, paper or scissors |
+| `src/lib/gameLogic.ts` | Picks the computer's move and the winner |
+| `src/lib/achievements.ts` | Tracks badges |
+| `src/lib/soundManager.ts` | Makes the sounds in code, with no audio files |
+
+Built with React 19, TypeScript, Vite, Tailwind CSS and Framer Motion. Every push to `main` goes live through GitHub Actions.
+
+## Privacy
+
+The camera is only used inside your browser. No video is uploaded or saved.
 
 ---
 
-## 🌐 Deploying to GitHub Pages
-
-This repository is pre-configured for automated deployments to **GitHub Pages** using GitHub Actions.
-
-### Setup Instructions
-
-1. **Push your code** to your repository on GitHub.
-2. In your GitHub repository settings, navigate to **Settings** > **Pages**.
-3. Under **Build and deployment**, change the **Source** dropdown to **GitHub Actions**.
-4. That's it! Every time you push to the `main` branch, the deployment workflow inside `.github/workflows/deploy.yml` will automatically build the site and deploy it.
-
-*Note: The project is configured with a relative base path (`base: './'` in `vite.config.ts`), ensuring assets resolve correctly regardless of whether the site is hosted at `https://<username>.github.io/<repo-name>/` or a custom domain.*
+Made by [Bhavishya Singla](https://bhavishyasingla.com). I build things with AI and show you how. [GitHub](https://github.com/bhavishyasingla1) · [LinkedIn](https://www.linkedin.com/in/bhavishyasingla1/)
